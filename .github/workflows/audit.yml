@@ -1,0 +1,30 @@
+name: 中文代码检查
+on: [push, pull_request, workflow_dispatch]
+env:
+  PYTHONUTF8: "1"
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: 源码与回归验证
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: 获取代码
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 检查源码和提交范围
+        run: python -B audit_checks.py
+      - name: 验证脚本语法
+        shell: pwsh
+        run: |
+          foreach ($file in (git ls-files '*.ps1')) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path -LiteralPath $file).Path,[ref]$null,[ref]$errors) | Out-Null
+            if ($errors) { throw "$file 脚本解析失败" }
+          }
+      - name: 测试群绑定
+        run: python -B tests/audit.py
+      - name: 模拟代理与更新请求
+        run: node --test tests/audit.mjs

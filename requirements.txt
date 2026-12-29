@@ -1,0 +1,4 @@
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+# Optional (only needed for auditor/run_local_collect.py):
+# crawl4ai

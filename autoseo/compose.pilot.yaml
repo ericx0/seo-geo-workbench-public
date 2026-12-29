@@ -1,0 +1,50 @@
+name: seo-pilot
+
+services:
+  app:
+    image: ghcr.io/codextde/autoseo:${AUTOSEO_VERSION:?Set AUTOSEO_VERSION in .env}
+    restart: unless-stopped
+    environment:
+      - DOMAIN=${DOMAIN:?Set DOMAIN in .env}
+      - DATABASE_URL=postgres://autoseo:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/autoseo
+      - DATA_DIR=/data
+      - AUTOSEO_OWNER_EMAIL=${AUTOSEO_OWNER_EMAIL:-}
+      - AUTOSEO_OWNER_NAME=${AUTOSEO_OWNER_NAME:-}
+      - AUTOSEO_WORKSPACE_NAME=${AUTOSEO_WORKSPACE_NAME:-}
+      - AUTOSEO_SMTP_URL=${AUTOSEO_SMTP_URL:-}
+      - AUTOSEO_MAIL_FROM=${AUTOSEO_MAIL_FROM:-}
+    volumes:
+      - ./data/app-data:/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    # Optional: pin your target domain IP if DNS resolution inside Docker fails
+    # extra_hosts:
+    #   - "example.com:203.0.113.10"
+    #   - "www.example.com:203.0.113.10"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=autoseo
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      - POSTGRES_DB=autoseo
+    volumes:
+      - seo-pilot-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autoseo -d autoseo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  seo-pilot-pg:

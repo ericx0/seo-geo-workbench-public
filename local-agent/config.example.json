@@ -1,0 +1,17 @@
+{
+  "host": "http://127.0.0.1:3000",
+  "allowFull": false,
+  "allowCodexShell": false,
+  "allowRemoteWorkdir": false,
+  "mcpServers": [],
+  "releaseKey": "",
+  "token": "asa_replace_with_your_agent_token",
+  "runtime": "codex",
+  "workDir": "./work",
+  "maxParallel": 1,
+  "noAutoUpdate": true,
+  "path": "",
+  "installDir": "./local-agent",
+  "updatedAt": "",
+  "autostart": "manual"
+}

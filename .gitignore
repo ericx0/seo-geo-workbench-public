@@ -1,0 +1,43 @@
+# Local runtime configs & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+local-agent/config.json
+local-agent/project-id.local
+local-agent/report-binding.local
+local-agent/agent.pid
+local-agent/logs/
+local-agent/work/
+local-agent/tmp/
+local-agent/control.sqlite
+
+# Generated outputs & caches
+reports/
+logs/
+auditor/.cache/
+auditor/.crawl4ai/
+auditor/.playwright/
+autoseo/data/
+autoseo/pilot-response.txt
+
+# Third-party upstream repositories (clone separately, see README)
+autoseo/autoseo/
+auditor/ai-seo-auditor/
+skills/awesome-seo-geo-skills/
+
+# Databases, exports, archives, and language caches
+*.log
+*.sqlite*
+*.db
+*.xlsx
+*.csv
+*.zip
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
