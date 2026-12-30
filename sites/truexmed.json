@@ -3,7 +3,7 @@
   "brand_name": "Truexmed",
   "base_url": "https://truexmed.com",
   "default_locale": "en",
-  "locales": ["en", "ar", "es", "fr"],
+  "locales": ["en", "ar", "es", "fr", "ru"],
   "rtl_locales": ["ar"],
   "excluded_locales": [],
   "ai_discovery_files": {
