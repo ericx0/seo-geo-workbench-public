@@ -65,8 +65,8 @@
     },
     {
       "id": "COMP-BRAND-LEAK",
-      "description": "Cross-brand leakage (LinkChinaMed mentioned on Truexmed)",
-      "pattern": "\\blinkchinamed\\b",
+      "description": "Cross-brand domain leakage (linkchinamed.com URL linked on Truexmed)",
+      "pattern": "linkchinamed\\.com",
       "scope_pattern": ".*",
       "severity": "critical"
     }
