@@ -69,8 +69,18 @@ if "$PYTHON_BIN" -B auditor/full_site_audit.py \
     logs/truexmed-crawl.json \
     --out-json "logs/cross-site-diff-${TS}.json" \
     --out-html "reports/cross-site-diff-${TS}.html"
+  cp "logs/cross-site-diff-${TS}.json" "logs/cross-site-diff-latest.json"
 else
   echo "[WARN] Truexmed crawl skipped/failed (check DNS or deployment status)."
+fi
+
+if [[ -f "$REPO_ROOT/.env.lark" ]]; then
+  # shellcheck disable=SC1091
+  source "$REPO_ROOT/.env.lark"
+  "$PYTHON_BIN" -B scripts/lark_dual_site_notify.py \
+    --lcm-scored logs/linkchinamed-scored.json \
+    --tx-scored logs/truexmed-scored.json \
+    --cross-diff logs/cross-site-diff-latest.json || echo "[WARN] Lark notification failed"
 fi
 
 echo "Done. Reports saved under $REPO_ROOT/reports/"
