@@ -20,6 +20,8 @@ services:
       - ./data/app-data:/data
     ports:
       - "127.0.0.1:3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     # Optional: pin your target domain IP if DNS resolution inside Docker fails
     # extra_hosts:
     #   - "example.com:203.0.113.10"

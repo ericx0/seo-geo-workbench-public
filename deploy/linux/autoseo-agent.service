@@ -1,0 +1,20 @@
+[Unit]
+Description=AutoSEO Local Agent (Claude Code / Codex CLI worker for AutoSEO)
+After=network-online.target seo-jp-proxy.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/seo-geo-workbench-public/local-agent
+Environment=AUTOSEO_AGENT_HOME=%h/seo-geo-workbench-public/local-agent
+Environment=HTTP_PROXY=http://127.0.0.1:17890
+Environment=HTTPS_PROXY=http://127.0.0.1:17890
+Environment=NO_PROXY=localhost,127.0.0.1
+ExecStart=/usr/bin/env node %h/seo-geo-workbench-public/local-agent/agent.mjs run --no-auto-update --max-parallel 1
+Restart=on-failure
+RestartSec=10
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Install]
+WantedBy=default.target

@@ -22,6 +22,7 @@ PROJECT_ID = os.environ.get("AUTOSEO_PROJECT_ID", "") or (
     if (REPO_ROOT / "local-agent/project-id.local").is_file() else ""
 )
 PG_CONTAINER = os.environ.get("AUTOSEO_PG_CONTAINER", "seo-pilot-postgres-1")
+LARK_API_BASE = os.environ.get("LARK_API_BASE", os.environ.get("FEISHU_API_BASE", "https://open.feishu.cn")).rstrip("/")
 
 
 def log(msg: str) -> None:
@@ -237,7 +238,7 @@ def build_report() -> str:
 
 def get_token(app_id: str, app_secret: str) -> str:
     req = urllib.request.Request(
-        "https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal",
+        f"{LARK_API_BASE}/open-apis/auth/v3/tenant_access_token/internal",
         data=json.dumps({"app_id": app_id, "app_secret": app_secret}).encode("utf-8"),
         headers={"Content-Type": "application/json; charset=utf-8"},
         method="POST",
@@ -251,7 +252,7 @@ def get_token(app_id: str, app_secret: str) -> str:
 
 def send_text(token: str, chat_id: str, text: str) -> dict:
     req = urllib.request.Request(
-        "https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id",
+        f"{LARK_API_BASE}/open-apis/im/v1/messages?receive_id_type=chat_id",
         data=json.dumps({"receive_id": chat_id, "msg_type": "text", "content": json.dumps({"text": text}, ensure_ascii=False)}, ensure_ascii=False).encode("utf-8"),
         headers={"Content-Type": "application/json; charset=utf-8", "Authorization": f"Bearer {token}"},
         method="POST",

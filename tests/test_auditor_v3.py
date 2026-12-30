@@ -11,6 +11,7 @@ import cross_site_audit
 import dynamic_scorer
 import full_site_audit
 import generate_report
+import keyword_router
 
 
 def _sample_crawl(site_id: str, brand: str, base_url: str, pages: list[dict], comp_hits: list[dict] | None = None):
@@ -205,8 +206,26 @@ def test_cross_site_anti_duplicate_and_catalog_diff():
     assert len(res_fail["brand_isolation"]["brand_a_leaked_on_site_b"]) == 1
 
 
+def test_keyword_router_dual_site_split():
+    kws = [
+        {"query": "Beijing Tiantan Hospital appointment for international patients", "score": 95, "category": "proxy"},
+        {"query": "Sunvozertinib cost comparison us vs china", "score": 95, "category": "chaperone"},
+        {"query": "Mounjaro price in China DTP pharmacy", "score": 88, "category": "chaperone"},
+    ]
+    res = keyword_router.route_keywords(kws)
+    by_q = {r["query"]: r for r in res["all_routed"]}
+    assert by_q["Beijing Tiantan Hospital appointment for international patients"]["primary_site"] == "linkchinamed"
+    assert by_q["Beijing Tiantan Hospital appointment for international patients"]["secondary_site"] is None
+    assert by_q["Sunvozertinib cost comparison us vs china"]["primary_site"] == "truexmed"
+    assert by_q["Sunvozertinib cost comparison us vs china"]["secondary_site"] == "linkchinamed"
+    assert by_q["Mounjaro price in China DTP pharmacy"]["primary_site"] == "truexmed"
+    card = keyword_router.build_lark_card(res, lcm_score=85.0, tx_score=78.5)
+    assert card["msg_type"] == "interactive"
+
+
 if __name__ == "__main__":
     test_v3_scoring_and_compliance()
     test_compliance_redline_scanner()
     test_cross_site_anti_duplicate_and_catalog_diff()
+    test_keyword_router_dual_site_split()
     print("ALL V3 AUDITOR & CROSS-SITE TESTS PASSED")
