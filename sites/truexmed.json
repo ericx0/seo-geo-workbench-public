@@ -1,0 +1,81 @@
+{
+  "site_id": "truexmed",
+  "brand_name": "Truexmed",
+  "base_url": "https://truexmed.com",
+  "default_locale": "en",
+  "locales": ["en", "ar", "es", "fr"],
+  "rtl_locales": ["ar"],
+  "excluded_locales": [],
+  "ai_discovery_files": {
+    "llms_txt": "/llms.txt",
+    "llms_full_txt": "/llms-full.txt",
+    "ai_json": "/.well-known/ai.json"
+  },
+  "drug_route_pattern": "/medications/([^/?#]+)",
+  "route_buckets": [
+    {"id": "medications", "label": "Medication Pages", "pattern": "/medications/"},
+    {"id": "targets", "label": "Biomarker & Target Hubs", "pattern": "/targets/"},
+    {"id": "conditions", "label": "Condition Hubs", "pattern": "/conditions/"},
+    {"id": "areas", "label": "Therapeutic Areas", "pattern": "/areas/"},
+    {"id": "guides", "label": "Guides", "pattern": "/guides/"},
+    {"id": "core", "label": "Core & Landing Pages", "pattern": ".*"}
+  ],
+  "expected_medical_schema_routes": [
+    {"pattern": "/medications/", "types": ["Drug", "MedicalWebPage", "MedicalCondition", "Product", "FAQPage"]},
+    {"pattern": "/conditions/", "types": ["MedicalCondition", "MedicalWebPage", "CollectionPage"]},
+    {"pattern": "/targets/", "types": ["MedicalWebPage", "CollectionPage"]}
+  ],
+  "auth_domains": [
+    ".gov",
+    ".edu",
+    "pubmed.ncbi.nlm.nih.gov",
+    "clinicaltrials.gov",
+    "who.int",
+    "fda.gov",
+    "ema.europa.eu",
+    "nmpa.gov.cn",
+    "cde.org.cn",
+    "nhc.gov.cn",
+    "nccn.org",
+    "esmo.org",
+    "asco.org",
+    "nejm.org",
+    "thelancet.com",
+    "jamanetwork.com",
+    "nature.com",
+    "pumch.cn",
+    "cicams.ac.cn",
+    "fuwaihospital.org",
+    "anzhen.org"
+  ],
+  "compliance_redlines": [
+    {
+      "id": "COMP-PRICE-OLD",
+      "description": "Discontinued $699 or $899 coordination pricing leaked",
+      "pattern": "\\$\\s?(?:699|899)\\b",
+      "scope_pattern": ".*",
+      "severity": "critical"
+    },
+    {
+      "id": "COMP-MILITARY",
+      "description": "Military / PLA hospital reference forbidden by clinical policy",
+      "pattern": "(?:PLA General Hospital|301 Hospital|301医院|解放军总医院|海军总医院|空军总医院|武警总医院|Changhai Hospital|长海医院|Xijing Hospital|西京医院)",
+      "scope_pattern": ".*",
+      "severity": "critical"
+    },
+    {
+      "id": "COMP-BRAND-LEAK",
+      "description": "Cross-brand leakage (LinkChinaMed mentioned on Truexmed)",
+      "pattern": "\\blinkchinamed\\b",
+      "scope_pattern": ".*",
+      "severity": "critical"
+    }
+  ],
+  "crawl_options": {
+    "max_workers": 6,
+    "requests_per_second": 8.0,
+    "timeout_sec": 20,
+    "check_404_path": "/this-page-does-not-exist-seo-audit-404",
+    "min_word_count": 150
+  }
+}

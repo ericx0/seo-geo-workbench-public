@@ -1,0 +1,165 @@
+{
+  "rule_version": "3.0.0",
+  "schema_name": "dynamic-seo-geo-medical-scoring-rules",
+  "updated_at": "2026-12-30",
+  "principles": [
+    "All objective scores are computed dynamically from real full-sitemap crawl evidence; zero hardcoded page scores.",
+    "Site profiles (sites/*.json) configure locales, route buckets, medical schema targets, authoritative domains, and compliance redlines.",
+    "Subjective LLM content evaluation and live external metrics (CrUX/CWV, live AI citation share) are explicitly marked Unknown when not executed.",
+    "Every deduction records rule_id, affected ratio, and raw URL/field evidence.",
+    "Never fabricate dates, medical reviewer credentials, or authoritative endorsements to inflate scores."
+  ],
+  "objective_dimensions": [
+    {
+      "id": "robots_ai_access",
+      "name": "Robots.txt & AI Crawler Access",
+      "weight": 0.08,
+      "rules": [
+        {"rule_id": "ROB-01", "desc": "robots.txt must return HTTP 200", "max_penalty": 50},
+        {"rule_id": "ROB-02", "desc": "Wildcard Disallow: / blocks all crawlers", "max_penalty": 100},
+        {"rule_id": "ROB-03", "desc": "Blocked major AI crawlers (12 checked)", "max_penalty": 50},
+        {"rule_id": "ROB-04", "desc": "Sitemap declaration present in robots.txt", "max_penalty": 10}
+      ]
+    },
+    {
+      "id": "ai_discovery",
+      "name": "AI Discovery & llms.txt Hygiene",
+      "weight": 0.08,
+      "rules": [
+        {"rule_id": "AID-01", "desc": "/llms.txt present (HTTP 200)", "max_penalty": 45},
+        {"rule_id": "AID-02", "desc": "/llms-full.txt present (HTTP 200)", "max_penalty": 20},
+        {"rule_id": "AID-03", "desc": "No template bug tokens (e.g. 'undefined (') inside llms.txt", "max_penalty": 25},
+        {"rule_id": "AID-04", "desc": "/.well-known/ai.json present (optional)", "max_penalty": 10}
+      ]
+    },
+    {
+      "id": "crawl_indexability",
+      "name": "Crawl Health & Indexability",
+      "weight": 0.10,
+      "rules": [
+        {"rule_id": "IDX-01", "desc": "All sitemap URLs return HTTP 200 without errors", "max_penalty": 50},
+        {"rule_id": "IDX-02", "desc": "No sitemap URLs carry noindex directive", "max_penalty": 30},
+        {"rule_id": "IDX-03", "desc": "Canonical URLs present and self-referencing", "max_penalty": 20}
+      ]
+    },
+    {
+      "id": "multilingual_hreflang",
+      "name": "Multilingual Routing & Hreflang Integrity",
+      "weight": 0.10,
+      "rules": [
+        {"rule_id": "I18N-01", "desc": "No duplicate hreflang values pointing to conflicting URLs", "max_penalty": 40},
+        {"rule_id": "I18N-02", "desc": "Bidirectional hreflang symmetry across localized pages", "max_penalty": 30},
+        {"rule_id": "I18N-03", "desc": "Valid <html lang> matching URL locale and dir='rtl' on RTL pages", "max_penalty": 20},
+        {"rule_id": "I18N-04", "desc": "x-default declared on localized pages", "max_penalty": 10}
+      ]
+    },
+    {
+      "id": "schema_markup",
+      "name": "Structured Data & Medical Vertical Schema",
+      "weight": 0.10,
+      "rules": [
+        {"rule_id": "SCH-01", "desc": "Valid JSON-LD present across crawled pages", "max_penalty": 25},
+        {"rule_id": "SCH-02", "desc": "JSON-LD syntax valid (zero parse errors)", "max_penalty": 20},
+        {"rule_id": "SCH-03", "desc": "Schema datePublished/dateModified coverage across pages", "max_penalty": 20},
+        {"rule_id": "SCH-04", "desc": "Schema inLanguage matches page locale on localized pages", "max_penalty": 10},
+        {"rule_id": "SCH-05", "desc": "FAQPage schema present when accordion/FAQ UI exists", "max_penalty": 10},
+        {"rule_id": "SCH-06", "desc": "Medical/Drug vertical schema (Drug/MedicalWebPage/Hospital) on target routes", "max_penalty": 15}
+      ]
+    },
+    {
+      "id": "freshness_signals",
+      "name": "Content Freshness & Sitemap Lastmod",
+      "weight": 0.07,
+      "rules": [
+        {"rule_id": "FRS-01", "desc": "Sitemap <lastmod> coverage across all sitemap URLs", "max_penalty": 40},
+        {"rule_id": "FRS-02", "desc": "Visible date / <time> or schema dateModified coverage across pages", "max_penalty": 60}
+      ]
+    },
+    {
+      "id": "heading_structure",
+      "name": "Heading Hierarchy & Question Headings",
+      "weight": 0.06,
+      "rules": [
+        {"rule_id": "HDG-01", "desc": "Exactly one H1 per page", "max_penalty": 35},
+        {"rule_id": "HDG-02", "desc": "No skipped heading levels (e.g. H1->H3)", "max_penalty": 45},
+        {"rule_id": "HDG-03", "desc": "Presence of question-format headings across site", "max_penalty": 20}
+      ]
+    },
+    {
+      "id": "links_images_assets",
+      "name": "Broken Links & Image Integrity",
+      "weight": 0.08,
+      "rules": [
+        {"rule_id": "AST-01", "desc": "Zero broken internal links (HTTP >= 400 or fetch error)", "max_penalty": 45},
+        {"rule_id": "AST-02", "desc": "Zero broken images (HTTP >= 400 or fetch error)", "max_penalty": 35},
+        {"rule_id": "AST-03", "desc": "All content images have non-empty alt text", "max_penalty": 20}
+      ]
+    },
+    {
+      "id": "eeat_citations",
+      "name": "Medical E-E-A-T & Authoritative Citations",
+      "weight": 0.08,
+      "rules": [
+        {"rule_id": "EEAT-01", "desc": "meta[name='author'] or explicit author/editorial attribution coverage", "max_penalty": 35},
+        {"rule_id": "EEAT-02", "desc": "Person/Physician or editorial review schema coverage", "max_penalty": 35},
+        {"rule_id": "EEAT-03", "desc": "Authoritative medical external citations (NMPA/FDA/PubMed/NCCN/Grade-3A)", "max_penalty": 30}
+      ]
+    },
+    {
+      "id": "mobile_meta",
+      "name": "Mobile Viewport & OpenGraph/Meta Completeness",
+      "weight": 0.05,
+      "rules": [
+        {"rule_id": "MOB-01", "desc": "Valid mobile viewport meta tag (width=device-width, not user-scalable=no)", "max_penalty": 40},
+        {"rule_id": "MOB-02", "desc": "Complete OpenGraph tags (og:title, og:description, og:type, og:image)", "max_penalty": 35},
+        {"rule_id": "MOB-03", "desc": "Non-empty meta description within reasonable length (50-170 chars)", "max_penalty": 25}
+      ]
+    },
+    {
+      "id": "content_quality_geo",
+      "name": "Intra-Site Deduplication, Depth & GEO Extractability",
+      "weight": 0.10,
+      "rules": [
+        {"rule_id": "GEO-01", "desc": "Zero intra-site duplicate <title> collisions across indexed pages", "max_penalty": 35},
+        {"rule_id": "GEO-02", "desc": "Zero intra-site duplicate meta descriptions across indexed pages", "max_penalty": 25},
+        {"rule_id": "GEO-03", "desc": "Minimal thin-content pages (< min_word_count words)", "max_penalty": 25},
+        {"rule_id": "GEO-04", "desc": "GEO extractability signals (structured tables or clinical/regulatory IDs on drug pages)", "max_penalty": 15}
+      ]
+    },
+    {
+      "id": "compliance_redlines",
+      "name": "Business & Medical Compliance Redlines",
+      "weight": 0.10,
+      "rules": [
+        {"rule_id": "CMP-01", "desc": "Zero critical compliance violations (discontinued pricing, military hospitals, brand leakage)", "max_penalty": 70},
+        {"rule_id": "CMP-02", "desc": "Zero high-severity compliance violations (out-of-scope city/hospital references)", "max_penalty": 30}
+      ]
+    }
+  ],
+  "untested_dimensions_template": [
+    {
+      "id": "core_web_vitals",
+      "name": "Core Web Vitals (LCP / INP / CLS)",
+      "status": "Unknown",
+      "reason": "Not measured in HTTP read-only audit (run PageSpeed Insights API or Lighthouse)."
+    },
+    {
+      "id": "gsc_search_performance",
+      "name": "Google Search Console Indexing & CTR",
+      "status": "Unknown",
+      "reason": "Requires GSC API sync to correlate crawl health with real impressions and clicks."
+    },
+    {
+      "id": "live_ai_citation_share",
+      "name": "Live AI Engine Citation Share (ChatGPT / Perplexity / Gemini / AIO)",
+      "status": "Unknown",
+      "reason": "Requires live multi-engine query sampling across target 20-country drug keywords."
+    },
+    {
+      "id": "subjective_content_evaluation",
+      "name": "Model Subjective Content & Semantic Quality Evaluation",
+      "status": "Unknown",
+      "reason": "Separated from objective technical score; not executed without explicit LLM scoring run."
+    }
+  ]
+}

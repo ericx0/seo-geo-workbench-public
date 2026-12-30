@@ -26,5 +26,9 @@ jobs:
           }
       - name: 测试群绑定
         run: python -B tests/audit.py
+      - name: 测试 v3 医疗审计与双站防重引擎
+        run: |
+          pip install -q -r requirements.txt
+          python -B tests/test_auditor_v3.py
       - name: 模拟代理与更新请求
         run: node --test tests/audit.mjs

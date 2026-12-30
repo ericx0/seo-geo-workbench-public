@@ -1,0 +1,98 @@
+{
+  "site_id": "linkchinamed",
+  "brand_name": "LinkChinaMed",
+  "base_url": "https://linkchinamed.com",
+  "default_locale": "en",
+  "locales": ["en", "fr", "ru", "es", "ar"],
+  "rtl_locales": ["ar"],
+  "excluded_locales": ["zh"],
+  "ai_discovery_files": {
+    "llms_txt": "/llms.txt",
+    "llms_full_txt": "/llms-full.txt",
+    "ai_json": "/.well-known/ai.json"
+  },
+  "drug_route_pattern": "/treatments/specialty-drugs/([^/?#]+)",
+  "route_buckets": [
+    {"id": "specialty_drugs", "label": "Specialty Drugs", "pattern": "/treatments/specialty-drugs/"},
+    {"id": "hospitals", "label": "Hospitals", "pattern": "/hospitals/"},
+    {"id": "treatments", "label": "Treatments & Pathways", "pattern": "/treatments/"},
+    {"id": "guides", "label": "Guides & Resources", "pattern": "/(guides|patient-resources)/"},
+    {"id": "core", "label": "Core & Landing Pages", "pattern": ".*"}
+  ],
+  "expected_medical_schema_routes": [
+    {"pattern": "/treatments/specialty-drugs/", "types": ["Drug", "MedicalWebPage", "MedicalCondition", "Product", "FAQPage"]},
+    {"pattern": "/hospitals/", "types": ["Hospital", "MedicalClinic", "MedicalOrganization", "MedicalWebPage"]},
+    {"pattern": "/treatments/", "types": ["MedicalWebPage", "MedicalProcedure", "MedicalTherapy", "MedicalCondition"]}
+  ],
+  "auth_domains": [
+    ".gov",
+    ".edu",
+    "pubmed.ncbi.nlm.nih.gov",
+    "clinicaltrials.gov",
+    "who.int",
+    "fda.gov",
+    "ema.europa.eu",
+    "nmpa.gov.cn",
+    "cde.org.cn",
+    "nhc.gov.cn",
+    "nccn.org",
+    "esmo.org",
+    "asco.org",
+    "escardio.org",
+    "heart.org",
+    "acc.org",
+    "nejm.org",
+    "thelancet.com",
+    "jamanetwork.com",
+    "nature.com",
+    "fuwaihospital.org",
+    "fuwai.com",
+    "anzhen.org",
+    "bjazyy.com",
+    "pumch.cn",
+    "cicams.ac.cn",
+    "bjtth.org",
+    "pkuss.bjmu.edu.cn",
+    "bjchfp.gov.cn",
+    "shca.org.cn",
+    "zs-hospital.sh.cn",
+    "rjh.com.cn"
+  ],
+  "compliance_redlines": [
+    {
+      "id": "COMP-PRICE-OLD",
+      "description": "Discontinued $699 or $899 Specialty Rx pricing leaked",
+      "pattern": "\\$\\s?(?:699|899)\\b",
+      "scope_pattern": "/treatments/specialty-drugs/|/services/specialty-rx",
+      "severity": "critical"
+    },
+    {
+      "id": "COMP-MILITARY",
+      "description": "Military / PLA hospital reference forbidden by clinical policy",
+      "pattern": "(?:PLA General Hospital|301 Hospital|301医院|解放军总医院|海军总医院|空军总医院|武警总医院|Changhai Hospital|长海医院|Xijing Hospital|西京医院)",
+      "scope_pattern": ".*",
+      "severity": "critical"
+    },
+    {
+      "id": "COMP-BRAND-LEAK",
+      "description": "Cross-brand leakage (Truexmed mentioned on LinkChinaMed)",
+      "pattern": "\\btruexmed\\b",
+      "scope_pattern": ".*",
+      "severity": "critical"
+    },
+    {
+      "id": "COMP-NON-BJ-DRUG",
+      "description": "Non-Beijing hospital ID leaked on Specialty Drug page",
+      "pattern": "hospital-(?:sh|gz)-",
+      "scope_pattern": "/treatments/specialty-drugs/",
+      "severity": "high"
+    }
+  ],
+  "crawl_options": {
+    "max_workers": 6,
+    "requests_per_second": 8.0,
+    "timeout_sec": 20,
+    "check_404_path": "/this-page-does-not-exist-seo-audit-404",
+    "min_word_count": 150
+  }
+}

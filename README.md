@@ -8,11 +8,15 @@
 
 | 目录 / 文件 | 说明 |
 | --- | --- |
-| `auditor/full_site_audit.py` | 基于 Sitemap 的全站技术 SEO / GEO 爬虫（检测多语种 `hreflang`、失效内链、坏图、404 规范等） |
-| `auditor/dynamic_scorer.py` | 基于规则文件 `scoring_rules_v2.json` 的纯程序化证据评分器（区分客观技术分与未测维度） |
-| `auditor/generate_report.py` | 生成交互式 HTML 审计报告、CSV 指标表与评分 JSON |
+| `auditor/full_site_audit.py` | 基于 Sitemap 的全站技术 SEO / GEO / 医疗合规爬虫（v3 支持多站 Profile、速率限制、HTTP/SOCKS5 代理、路由分组、薄内容与重复标题检测） |
+| `auditor/dynamic_scorer.py` | 基于规则文件 `scoring_rules_v3.json`（兼容 v2）的纯程序化证据评分器（12 维客观分 + 合规红线） |
+| `auditor/generate_report.py` | 生成交互式 HTML 审计报告（含路由模板分桶与合规红线告警）、CSV 指标表与评分 JSON |
+| `auditor/cross_site_audit.py` | **双站防重复内容与品牌隔离哨兵**（对比 LinkChinaMed vs Truexmed 药品页 Title/Meta/正文 3-gram 相似度、品牌串台与分子覆盖差集） |
 | `auditor/run_local_collect.py` | 调用上游 `ai-seo-auditor` 与 Crawl4AI 采集 `robots.txt`、`sitemap.xml`、`llms.txt` 及页面信号 |
-| `auditor/scoring_rules_v2.json` | 可版本化、可自定义的评分规则与权重 |
+| `auditor/scoring_rules_v3.json` | v3 医疗/特药垂类与合规红线评分规则（12 维权重总和 1.00；保留 `scoring_rules_v2.json` 向后兼容） |
+| `sites/linkchinamed.json` / `sites/truexmed.json` | LinkChinaMed 与 Truexmed 独立站点配置文件（多语种、路由分桶、医疗 Schema 目标、权威域名与合规红线） |
+| `scripts/run-dual-site-audit.sh` | Linux / macOS 双站一键巡检脚本（支持 `.env.proxy` 代理配置） |
+| `deploy/linux/seo-audit.{service,timer}` | Linux `systemd` 每日定时巡检模板（适合本地 Linux 工作站 + 日本 VPN 代理常驻） |
 | `autoseo/compose.pilot.yaml` | AutoSEO + PostgreSQL 本地试点 Docker Compose 配置 |
 | `autoseo/.env.example` | Docker 环境变量示例 |
 | `local-agent/agent.mjs` | 受控本地代理（限制接口来源与更新来源、禁止重定向） |

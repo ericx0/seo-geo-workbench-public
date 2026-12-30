@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Dual-Site SEO/GEO/Compliance Audit Daily at 04:30 Local Time
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

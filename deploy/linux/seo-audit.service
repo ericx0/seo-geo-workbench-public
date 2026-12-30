@@ -1,0 +1,15 @@
+[Unit]
+Description=LinkChinaMed & Truexmed Dual-Site SEO/GEO/Compliance Audit
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/seo-geo-workbench-public
+Environment=PYTHONUNBUFFERED=1
+# Create %h/seo-geo-workbench-public/.env.proxy with:
+#   export HTTPS_PROXY=http://127.0.0.1:7890
+#   export HTTP_PROXY=http://127.0.0.1:7890
+ExecStart=/bin/bash %h/seo-geo-workbench-public/scripts/run-dual-site-audit.sh
+StandardOutput=journal
+StandardError=journal
