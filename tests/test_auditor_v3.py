@@ -182,7 +182,7 @@ def test_cross_site_anti_duplicate_and_catalog_diff():
         "ivonescimab",
         "Ivonescimab (AK112) Pricing & Access | Truexmed",
         "Bispecific PD-1/VEGF antibody Ivonescimab access guide in China.",
-        "Ivonescimab is a first-in-class PD-1/VEGF bispecific antibody available in China.",
+        "Ivonescimab is a first-in-class PD-1/VEGF bispecific antibody available in China. Operated by LinkChinaMed Inc. (Delaware, USA).",
     )
     ca = _sample_crawl("linkchinamed", "LinkChinaMed", "https://linkchinamed.com", [lcm_page])
     cb = _sample_crawl("truexmed", "Truexmed", "https://truexmed.com", [tx_distinct, tx_extra])

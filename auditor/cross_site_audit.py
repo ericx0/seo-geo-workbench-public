@@ -78,7 +78,9 @@ def index_drug_pages(crawl: dict) -> dict[tuple[str, str], dict]:
 def scan_brand_leakage(crawl: dict, forbidden_brand: str) -> list[dict]:
     if not forbidden_brand:
         return []
-    pat = re.compile(rf"\b{re.escape(forbidden_brand)}\b", re.IGNORECASE)
+    # Allow lawful corporate parent-entity disclosures (e.g. "LinkChinaMed Inc.")
+    # while still catching unauthorized brand mentions or cross-site domain links.
+    pat = re.compile(rf"\b{re.escape(forbidden_brand)}\b(?!\s+Inc\b)", re.IGNORECASE)
     leaks = []
     for p in crawl.get("pages", []):
         if not p.get("fetch_ok"):
